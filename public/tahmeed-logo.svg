@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 640" role="img" aria-labelledby="title desc">
+  <title id="title">Tahmeed logo</title>
+  <desc id="desc">Tahmeed orange horse logo with black wordmark and WWW.TAHMEEDCOACH.CO.KE URL.</desc>
+  <rect width="1700" height="640" fill="#ffffff"/>
+
+  <!-- Horse illustration -->
+  <path d="M420 40 
+           C490 60, 560 90, 620 135
+           C670 110, 715 75, 770 45
+           C810 25, 870 10, 930 25
+           C1000 45, 1070 85, 1120 145
+           C1170 205, 1195 270, 1195 330
+           C1195 365, 1180 395, 1150 415
+           C1120 435, 1075 440, 1025 435
+           C930 425, 830 380, 750 350
+           C680 325, 600 320, 525 330
+           C425 345, 330 385, 235 410
+           C180 425, 120 430, 60 415
+           C120 375, 180 325, 230 270
+           C290 205, 355 110, 420 40 Z" fill="#f56a10"/>
+
+  <path d="M520 140
+           C580 160, 635 195, 680 235
+           C640 255, 595 270, 545 275
+           C490 280, 435 275, 385 260
+           C440 215, 485 175, 520 140 Z" fill="#1b1c1e"/>
+
+  <!-- TAHMEED Wordmark -->
+  <g fill="#111315" font-family="Arial, Helvetica, sans-serif" font-weight="900">
+    <text x="50" y="520" font-size="210" letter-spacing="-6">TAHMEED</text>
+    <text x="210" y="605" font-size="42" font-weight="700" letter-spacing="4">WWW.TAHMEEDCOACH.CO.KE</text>
+  </g>
+  
+  <!-- Orange accent triangles under URL -->
+  <polygon points="50,575 140,575 95,610" fill="#f56a10"/>
+  <polygon points="1560,575 1650,575 1605,610" fill="#f56a10"/>
+</svg>

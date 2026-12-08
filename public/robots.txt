@@ -1,0 +1,5 @@
+# Tahmeed Online Booking
+User-agent: *
+Allow: /
+
+Sitemap: https://tahmeedbooking.com/sitemap.xml
