@@ -1,6 +1,6 @@
 {
-  "name": "Tahmeed Coach Booking",
-  "description": "A responsive Tahmeed Coach luxury coach booking website with WhatsApp integration.",
+  "name": "Coastbus Coach Booking",
+  "description": "A responsive Coastbus luxury coach booking website with WhatsApp integration.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

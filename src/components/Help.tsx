@@ -8,7 +8,7 @@ export default function Help() {
           <HelpCircle className="w-8 h-8" />
         </div>
         <h2 className="text-2xl font-black text-gray-900 mb-2">How can we help?</h2>
-        <p className="text-gray-500 text-sm">Reach out to our Tahmeed East Africa customer support team 24/7.</p>
+        <p className="text-gray-500 text-sm">Reach out to our Coastbus East Africa customer support team 24/7.</p>
       </div>
 
       <div className="space-y-4">
@@ -17,7 +17,7 @@ export default function Help() {
           <div>
             <h3 className="font-bold text-gray-900">WhatsApp Live Desk</h3>
             <p className="text-sm text-gray-500 mb-2">Fastest way to reach our executive booking agents.</p>
-            <a href="https://wa.me/254182150889" target="_blank" rel="noreferrer" className="text-[#00a859] font-bold">+254 182 150 889</a>
+            <a href="https://wa.me/254184713082" target="_blank" rel="noreferrer" className="text-[#00a859] font-bold">254184713082</a>
           </div>
         </div>
 

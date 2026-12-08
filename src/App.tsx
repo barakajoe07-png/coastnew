@@ -10,11 +10,11 @@ import Amenities from './components/Amenities';
 import Benefits from './components/Benefits';
 
 import Carousel from './components/Carousel';
-import FAQSection from './components/FAQSection';
 import SEORoutesContent from './components/SEORoutesContent';
 import Footer from './components/Footer';
 import BottomNav from './components/BottomNav';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import CookieNotice from './components/CookieNotice';
 import PrintTicket from './components/PrintTicket';
 import Help from './components/Help';
 import Account from './components/Account';
@@ -43,11 +43,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 font-sans relative overflow-x-hidden pb-safe">
-      <div className="w-full md:max-w-md mx-auto bg-white min-h-screen shadow-2xl relative flex flex-col">
+    <div className="min-h-screen bg-[#f4f6ff] font-sans relative overflow-x-hidden pb-safe">
+      <div className="w-full md:max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto bg-[#fcfcff] min-h-screen shadow-2xl relative flex flex-col">
         <Header />
         
-        <main className="flex-1 w-full overflow-hidden pb-20">
+        <main className="flex-1 w-full overflow-hidden pt-2.5 md:pt-0 pb-20">
           <AnimatePresence mode="wait">
             {isLoading ? (
               <SkeletonLoader key={`skeleton-${activeTab}`} tab={activeTab} />
@@ -68,7 +68,6 @@ export default function App() {
 
                     <Carousel />
                     <SEORoutesContent />
-                    <FAQSection />
                     <Footer />
                   </>
                 )}
@@ -82,6 +81,7 @@ export default function App() {
 
         <FloatingWhatsApp />
         <BottomNav activeTab={activeTab} setActiveTab={setActiveTab} />
+        <CookieNotice />
       </div>
     </div>
   );

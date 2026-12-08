@@ -70,7 +70,7 @@ export default function Account({ setActiveTab }: { setActiveTab: (tab: string) 
         onClick={() => setIsLoggedIn(true)}
         className="w-full bg-amber-500 hover:bg-amber-400 text-black font-extrabold py-4 rounded-2xl transition-all text-base shadow-md active:scale-95 mb-4"
       >
-        {isLogin ? 'Login to Tahmeed' : 'Create Tahmeed Account'}
+        {isLogin ? 'Login to Coastbus' : 'Create Coastbus Account'}
       </button>
 
       <button 

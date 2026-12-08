@@ -1,4 +1,4 @@
-import TahmeedLogo from './TahmeedLogo';
+import CoastbusLogo from './CoastbusLogo';
 
 export default function AppPromo() {
   return (
@@ -9,10 +9,10 @@ export default function AppPromo() {
             Fast Booking
           </span>
           <h2 className="text-white text-2xl font-black leading-tight mb-4">
-            Book your Tahmeed journey on WhatsApp
+            Book your Coastbus journey on WhatsApp
           </h2>
           <a 
-            href="https://wa.me/254182150889?text=Hello%20Tahmeed,%20I%20want%20to%20book%20a%20ticket" 
+            href="https://wa.me/254184713082?text=Hello%20Coastbus,%20I%20want%20to%20book%20a%20ticket"
             target="_blank" 
             rel="noreferrer" 
             className="inline-flex rounded-full bg-amber-500 hover:bg-amber-400 px-4 py-2 text-sm font-black text-black shadow-lg transition-transform active:scale-95"
@@ -27,7 +27,7 @@ export default function AppPromo() {
            <div className="pt-12 px-4 flex flex-col items-center text-center">
              <span className="text-xs text-gray-500 font-bold mb-1">Welcome to</span>
              <div className="scale-90 origin-center mb-3">
-               <TahmeedLogo />
+               <CoastbusLogo />
              </div>
              <div className="text-[9px] text-amber-700 font-black uppercase tracking-wider bg-amber-50 px-2 py-1 rounded-md border border-amber-200">
                VIP Passenger & Parcel Express

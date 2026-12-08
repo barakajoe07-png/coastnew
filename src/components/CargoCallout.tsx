@@ -10,7 +10,7 @@ export default function CargoCallout() {
         <div className="relative z-10">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 text-[9px] font-black uppercase tracking-wider mb-2.5">
             <Package className="w-3 h-3 text-blue-300" />
-            Tahmeed Express Logistics
+            Coastbus Express Logistics
           </div>
 
           <h3 className="text-base font-black tracking-tight text-white mb-1.5 leading-snug">
@@ -22,7 +22,7 @@ export default function CargoCallout() {
           </p>
 
           <a
-            href="https://wa.me/254182150889?text=Hi%20Tahmeed!%20I%20would%20like%20to%20send%20a%20parcel%20or%20cargo."
+            href="https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20would%20like%20to%20send%20a%20parcel%20or%20cargo."
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-slate-100 active:scale-95 text-[#1e293b] text-xs font-black uppercase tracking-wider shadow-md transition-all"

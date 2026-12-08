@@ -10,7 +10,7 @@ const FAQS: FAQItem[] = [
   {
     question: 'How do I book a ticket online?',
     answer:
-      'Select your origin, destination, and travel date in the search engine above. Choose your preferred departure, pick your seats on the interactive seat plan, and confirm your passenger details. You will instantly receive a pre-formatted reservation sent directly to WhatsApp (+254 182 150 889) where an agent verifies and completes your ticket booking.',
+      'Select your origin, destination, and travel date in the search engine above. Choose your preferred departure, pick your seats on the interactive seat plan, and confirm your passenger details. You will instantly receive a pre-formatted reservation sent directly to WhatsApp (254184713082) where an agent verifies and completes your ticket booking.',
   },
   {
     question: 'What is the cancellation or refund policy?',
@@ -23,9 +23,9 @@ const FAQS: FAQItem[] = [
       'Each passenger is entitled to 1 piece of free hand luggage up to 15kg. Extra baggage or oversized cargo is accommodated in our spacious and secure undercarriage luggage hold at nominal, affordable rates.',
   },
   {
-    question: 'Where are Tahmeed offices and pickup points located?',
+    question: 'Where are Coastbus offices and pickup points located?',
     answer:
-      'Tahmeed has major passenger terminals in Nairobi (River Road / Accrã Road booking offices), Mombasa (Mwembe Tayari and Bondeni terminals), Mtwapa, Kilifi, Malindi, Lamu, Kisumu, Eldoret, and Kampala. Exact terminal boarding locations are clearly listed during booking.',
+      'Coastbus has major passenger terminals in Nairobi (River Road / Accrã Road booking offices), Mombasa (Mwembe Tayari and Bondeni terminals), Mtwapa, Kilifi, Malindi, Lamu, Kisumu, Eldoret, and Kampala. Exact terminal boarding locations are clearly listed during booking.',
   },
   {
     question: 'What is the difference between Normal, Business, and VIP classes?',
@@ -33,9 +33,9 @@ const FAQS: FAQItem[] = [
       'Normal seats provide standard 2x2 air-conditioned seating. Business class features increased legroom, premium upholstery, and USB charging. VIP class is situated at the front or luxury section of the coach with ultra-wide 2x1 leather recliners, personal cup holders, zero-gravity recline, and dedicated entertainment.',
   },
   {
-    question: 'Does Tahmeed travel across the border to Uganda?',
+    question: 'Does Coastbus travel across the border to Uganda?',
     answer:
-      'Yes, Tahmeed operates daily direct executive services between Nairobi and Kampala via Eldoret and the Malaba/Busia border points. Fares start from KES 3,500.',
+      'Yes, Coastbus operates daily direct executive services between Nairobi and Kampala via Eldoret and the Malaba/Busia border points. Fares start from KES 3,500.',
   },
 ];
 
@@ -53,7 +53,7 @@ export default function FAQSection() {
         <div className="w-6 h-6 rounded-md bg-[#c41e1e] flex items-center justify-center text-white shadow-2xs">
           <HelpCircle className="w-3.5 h-3.5" />
         </div>
-        <h2 className="text-base font-extrabold text-gray-950 tracking-tight">Tahmeed Bus FAQ</h2>
+        <h2 className="text-base font-extrabold text-gray-950 tracking-tight">Coastbus Bus FAQ</h2>
       </div>
       <p className="text-[11px] text-gray-500 mb-3 px-1">
         Got questions? Here are quick answers to the most common booking and travel queries.

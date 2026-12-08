@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { Bus, MapPin, Calendar, Info, ChevronDown, ArrowLeft, Check, User, Phone, CreditCard, Briefcase, HeartPulse, Armchair, Star, Search, X, Clock, ArrowRight } from 'lucide-react';
 import { routesData, uniqueOrigins } from '../data/routes';
 import BookingFormSkeleton from './BookingFormSkeleton';
-import TahmeedLogo from './TahmeedLogo';
+import CoastbusLogo from './CoastbusLogo';
 import BusSeatLayout, { isVipSeatId, isBusinessSeatId } from './BusSeatLayout';
 
 type Step = 'search' | 'results' | 'seats' | 'details';
@@ -164,9 +164,7 @@ const SPECIFIC_ROUTE_SCHEDULES: Record<string, RouteSpecificTrip[]> = {
 
   // 13. Nairobi – Mtito Andei & Mtito Andei – Nairobi
   'NAIROBI-MTITO ANDEI': [
-    { time: '07:30 PM', normalFare: 3000, businessFare: 2500, vipFare: 3000, vehicleType: '46 seater', viaRoute: 'NAIROBI - MTITO ANDEI EXPRESS' },
-    { time: '10:00 PM', normalFare: 1700, businessFare: 1500, vipFare: 2500, isBest: true, bestLabel: 'Best Trip • B-Class 1,500 / Normal 1,700', vehicleType: '44 SEATER G8 Cruiser', viaRoute: 'NAIROBI - MTITO ANDEI LATE COACH' },
-    { time: '10:15 PM', normalFare: 2000, businessFare: 1700, vipFare: 2200, vehicleType: '42 SEATER premium class G7', viaRoute: 'NAIROBI - MTITO ANDEI SHUTTLE' },
+    { time: '10:00 PM', normalFare: 1500, businessFare: 1500, vipFare: 1500, isBest: true, bestLabel: 'Best Trip • Normal 1,500', vehicleType: '46 seater', viaRoute: 'NAIROBI TO MOMBASA' },
   ],
   'MTITO ANDEI-NAIROBI': [
     { time: '07:30 PM', normalFare: 3000, businessFare: 2500, vipFare: 3000, vehicleType: '46 seater', viaRoute: 'MTITO ANDEI - NAIROBI EXPRESS' },
@@ -179,7 +177,7 @@ const SPECIFIC_ROUTE_SCHEDULES: Record<string, RouteSpecificTrip[]> = {
     { time: '09:30 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Normal 1,700 / VIP 2,200', vehicleType: '46 seater', viaRoute: 'MOMBASA - VOI EXPRESS' },
   ],
   'VOI-MOMBASA': [
-    { time: '09:30 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Normal 1,700 / VIP 2,200', vehicleType: '46 seater', viaRoute: 'VOI - MOMBASA EXPRESS' },
+    { time: '05:00 AM', normalFare: 1500, businessFare: 1500, vipFare: 1500, isBest: true, bestLabel: 'Best Trip • Normal 1,500', vehicleType: '46 seater', viaRoute: 'NAIROBI TO MOMBASA' },
   ],
 
   // 15. Voi – Nairobi & Nairobi – Voi
@@ -188,28 +186,21 @@ const SPECIFIC_ROUTE_SCHEDULES: Record<string, RouteSpecificTrip[]> = {
     { time: '01:40 AM', normalFare: 1700, businessFare: 1700, vipFare: 2100, vehicleType: '44 SEATER G8 Cruiser', viaRoute: 'VOI - NAIROBI NIGHT CRUISER' },
   ],
   'NAIROBI-VOI': [
-    { time: '12:10 AM', normalFare: 1700, businessFare: 1700, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Normal 1,700 / VIP 2,200', vehicleType: '46 seater', viaRoute: 'NAIROBI - VOI EXPRESS' },
-    { time: '01:40 AM', normalFare: 1700, businessFare: 1700, vipFare: 2100, vehicleType: '44 SEATER G8 Cruiser', viaRoute: 'NAIROBI - VOI NIGHT CRUISER' },
+    { time: '10:00 PM', normalFare: 1500, businessFare: 1500, vipFare: 1500, isBest: true, bestLabel: 'Best Trip • Normal 1,500', vehicleType: '46 seater', viaRoute: 'NAIROBI TO MOMBASA' },
   ],
 
   // 16. Mombasa – Nairobi & Nairobi – Mombasa
   'MOMBASA-NAIROBI': [
-    { time: '08:30 AM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '45 SEATER Scania Cruiser', viaRoute: 'MOMBASA - NAIROBI DAYLINE' },
-    { time: '11:00 AM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '44 SEATER G8 Cruiser', viaRoute: 'MOMBASA - NAIROBI MIDDAY' },
-    { time: '02:30 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '42 SEATER premium class G7', viaRoute: 'MOMBASA - NAIROBI AFTERNOON' },
-    { time: '06:00 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '46 seater', viaRoute: 'MOMBASA - NAIROBI TWILIGHT' },
-    { time: '09:00 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Normal 1,700 / VIP 2,200', vehicleType: '46 seater', viaRoute: 'MOMBASA - NAIROBI VIA HIGHWAY' },
-    { time: '09:30 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Night Express', vehicleType: '46 SEATER A', viaRoute: 'MOMBASA - NAIROBI NIGHT EXPRESS' },
-    { time: '10:30 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '44 SEATER G8 Cruiser', viaRoute: 'MOMBASA - NAIROBI LATE COACH' },
+    { time: '08:30 AM', normalFare: 1500, businessFare: 1700, vipFare: 2200, vehicleType: '45 SEATER Scania Cruiser', viaRoute: 'MOMBASA - NAIROBI DAYLINE' },
+    { time: '11:00 AM', normalFare: 1500, businessFare: 1700, vipFare: 2200, vehicleType: '44 SEATER G8 Cruiser', viaRoute: 'MOMBASA - NAIROBI MIDDAY' },
+    { time: '02:30 PM', normalFare: 1500, businessFare: 1700, vipFare: 2200, vehicleType: '42 SEATER premium class G7', viaRoute: 'MOMBASA - NAIROBI AFTERNOON' },
+    { time: '06:00 PM', normalFare: 1500, businessFare: 1700, vipFare: 2200, vehicleType: '46 seater', viaRoute: 'MOMBASA - NAIROBI TWILIGHT' },
+    { time: '09:00 PM', normalFare: 1500, businessFare: 1700, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Normal 1,500 / VIP 2,200', vehicleType: '46 seater', viaRoute: 'MOMBASA - NAIROBI VIA HIGHWAY' },
+    { time: '09:30 PM', normalFare: 1500, businessFare: 1700, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Night Express', vehicleType: '46 SEATER A', viaRoute: 'MOMBASA - NAIROBI NIGHT EXPRESS' },
+    { time: '10:30 PM', normalFare: 1500, businessFare: 1700, vipFare: 2200, vehicleType: '44 SEATER G8 Cruiser', viaRoute: 'MOMBASA - NAIROBI LATE COACH' },
   ],
   'NAIROBI-MOMBASA': [
-    { time: '08:30 AM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '45 SEATER Scania Cruiser', viaRoute: 'NAIROBI - MOMBASA DAYLINE' },
-    { time: '11:00 AM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '44 SEATER G8 Cruiser', viaRoute: 'NAIROBI - MOMBASA MIDDAY' },
-    { time: '02:30 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '42 SEATER premium class G7', viaRoute: 'NAIROBI - MOMBASA AFTERNOON' },
-    { time: '06:00 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '46 seater', viaRoute: 'NAIROBI - MOMBASA TWILIGHT' },
-    { time: '09:00 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Normal 1,700 / VIP 2,200', vehicleType: '46 seater', viaRoute: 'NAIROBI - MOMBASA VIA HIGHWAY' },
-    { time: '09:30 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Night Express', vehicleType: '46 SEATER A', viaRoute: 'NAIROBI - MOMBASA NIGHT EXPRESS' },
-    { time: '10:30 PM', normalFare: 1700, businessFare: 1700, vipFare: 2200, vehicleType: '44 SEATER G8 Cruiser', viaRoute: 'NAIROBI - MOMBASA LATE COACH' },
+    { time: '10:00 PM', normalFare: 1500, businessFare: 1500, vipFare: 1500, isBest: true, bestLabel: 'Best Trip • Normal 1,500', vehicleType: '46 seater', viaRoute: 'NAIROBI TO MOMBASA' },
   ],
 
   // Existing additional long-distance routes
@@ -250,14 +241,35 @@ const SPECIFIC_ROUTE_SCHEDULES: Record<string, RouteSpecificTrip[]> = {
     { time: '08:00 PM', normalFare: 2500, businessFare: 4000, vipFare: 4000, vehicleType: '44 SEATER G8 Cruiser' },
   ],
   'MALABA-NAIROBI': [
-    { time: '04:00 PM', normalFare: 2500, businessFare: 4000, vipFare: 4000, isBest: true, bestLabel: 'Best Trip • Normal 2,500 / VIP 4,000', vehicleType: '45 SEATER Scania Cruiser' },
+    { time: '12:00 PM', normalFare: 3000, businessFare: 3000, vipFare: 3000, isBest: true, bestLabel: 'Best Trip • Normal 3,000', vehicleType: '46 seater' },
   ],
   'NAIROBI-KISUMU': [
     { time: '06:00 PM', normalFare: 3500, businessFare: 6000, vipFare: 4500, isBest: true, bestLabel: 'Best Trip • Cheapest VIP (4,500)', vehicleType: '45 SEATER Lakeside Express' },
     { time: '08:00 AM', normalFare: 3500, businessFare: 6000, vipFare: 4500, vehicleType: '42 SEATER premium class G7' },
   ],
   'KISUMU-NAIROBI': [
-    { time: '06:00 PM', normalFare: 3500, businessFare: 6000, vipFare: 4500, isBest: true, bestLabel: 'Best Trip • Cheapest VIP (4,500)', vehicleType: '45 SEATER Lakeside Express' },
+    { time: '04:00 PM', normalFare: 3000, businessFare: 3000, vipFare: 3000, isBest: true, bestLabel: 'Best Trip • Normal 3,000', vehicleType: '46 seater' },
+  ],
+  'KISUMU-MOMBASA': [
+    { time: '04:00 PM', normalFare: 3000, businessFare: 3000, vipFare: 3000, isBest: true, bestLabel: 'Best Trip • Normal 3,000', vehicleType: '46 seater', viaRoute: 'KISUMU TO MOMBASA' },
+  ],
+  'KISUMU-NAKURU': [
+    { time: '04:00 PM', normalFare: 3000, businessFare: 3000, vipFare: 3000, isBest: true, bestLabel: 'Best Trip • Normal 3,000', vehicleType: '46 seater', viaRoute: 'KISUMU TO NAKURU' },
+  ],
+  'MTITO ANDEI-MOMBASA': [
+    { time: '02:55 AM', normalFare: 1500, businessFare: 1500, vipFare: 1500, isBest: true, bestLabel: 'Best Trip • Normal 1,500', vehicleType: '46 seater', viaRoute: 'NAIROBI TO MOMBASA' },
+  ],
+  'MALABA-EMALI': [
+    { time: '12:00 PM', normalFare: 3000, businessFare: 3000, vipFare: 3000, isBest: true, bestLabel: 'Best Trip • Normal 3,000', vehicleType: '46 seater' },
+  ],
+  'NAIROBI-CHANGAMWE': [
+    { time: '10:00 PM', normalFare: 1500, businessFare: 1500, vipFare: 1500, isBest: true, bestLabel: 'Best Trip • Normal 1,500', vehicleType: '46 seater', viaRoute: 'NAIROBI TO MOMBASA' },
+  ],
+  'NAIROBI-BUNGOMA': [
+    { time: '10:55 PM', normalFare: 2200, businessFare: 2200, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Normal 2,200', vehicleType: '46 seater' },
+  ],
+  'NAIROBI-KAKAMEGA': [
+    { time: '10:55 PM', normalFare: 2200, businessFare: 2200, vipFare: 2200, isBest: true, bestLabel: 'Best Trip • Normal 2,200', vehicleType: '46 seater' },
   ],
 };
 
@@ -279,7 +291,7 @@ const getSeatPrice = (seatId: string, bus: BusTrip) => {
 
 function generateRandomBookedSeats(): Set<string> {
   const booked = new Set<string>();
-  // Match realistic booked seats pattern from Tahmeed Coach (Nairobi - Malindi screenshot)
+  // Match realistic booked seats pattern from Coastbus Coach (Nairobi - Malindi screenshot)
   // Guarantees VIP seats (B & C) and Business seats (4 & 5) are ALWAYS available
   const sampleBooked = [
     '3', '7', '8', '11', '14', '15', '16', '17', '18', '22'
@@ -517,8 +529,8 @@ export function parseTimeStringToMinutes(timeStr: string): number {
   return hours * 60 + minutes;
 }
 
-const TahmeedLogoMini = () => (
-  <TahmeedLogo compact className="scale-90 origin-left" />
+const CoastbusLogoMini = () => (
+  <CoastbusLogo compact className="scale-90 origin-left" />
 );
 
 export default function BookingForm() {
@@ -554,8 +566,8 @@ export default function BookingForm() {
 
   // Search State - defaults to current local date
   const [tripType, setTripType] = useState('one-way');
-  const [from, setFrom] = useState('Nairobi');
-  const [to, setTo] = useState('Mombasa');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
   const [date, setDate] = useState(() => getLocalDateString());
 
   // Custom Dropdown States
@@ -704,6 +716,8 @@ export default function BookingForm() {
     goToStep('seats');
   };
 
+  const playSeatSound = (_selected: boolean) => {};
+
   const toggleSeat = (seatId: string) => {
     if (selectedBus?.bookedSeats.has(seatId) && !['B', 'C', '4', '5'].includes(seatId)) return;
 
@@ -733,7 +747,7 @@ export default function BookingForm() {
     const finalDrop = dropPoint === 'Other' ? (customDrop || 'Other') : (dropPoint || 'Not specified');
 
     let text = `*━━━━━━━━━━━━━━━━━━━━━*\n`;
-    text += `   *TAHMEED COACH*\n`;
+    text += `   *COASTBUS COACH*\n`;
     text += `   _Comfort in Motion Across East Africa_\n`;
     text += `*━━━━━━━━━━━━━━━━━━━━━*\n\n`;
     text += `*OFFICIAL BOOKING REQUEST*\n`;
@@ -762,9 +776,9 @@ export default function BookingForm() {
     text += `• *Special Medical Needs:* _${medical || 'None specified'}_\n\n`;
 
     text += `*━━━━━━━━━━━━━━━━━━━━━*\n`;
-    text += `_Thank you for choosing Tahmeed. This request has been pre-validated and formatted via the official online booking engine._`;
+    text += `_Thank you for choosing Coastbus. This request has been pre-validated and formatted via the official online booking engine._`;
 
-    const whatsappUrl = `https://wa.me/254182150889?text=${encodeURIComponent(text)}`;
+    const whatsappUrl = `https://wa.me/254184713082?text=${encodeURIComponent(text)}`;
     window.open(whatsappUrl, '_blank');
   };
 
@@ -1015,10 +1029,10 @@ export default function BookingForm() {
   const renderSearchStep = () => (
     <>
       {/* Trip Type Radio Selector */}
-      <div className="flex items-center gap-6 mb-3 px-1">
-        <label className="flex items-center gap-2 text-xs font-bold text-gray-800 cursor-pointer select-none">
-          <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all ${tripType === 'one-way' ? 'border-gray-900 bg-white' : 'border-gray-300 bg-white'}`}>
-            {tripType === 'one-way' && <span className="w-2 h-2 rounded-full bg-gray-900" />}
+      <div className="flex items-center gap-4 md:gap-6 mb-2.5 md:mb-3 px-1">
+        <label className="flex items-center gap-1.5 md:gap-2 text-[9px] md:text-xs font-bold text-gray-800 cursor-pointer select-none">
+          <span className={`w-3 h-3 md:w-4 md:h-4 rounded-full border-2 flex items-center justify-center transition-all ${tripType === 'one-way' ? 'border-[#2147c9] bg-white' : 'border-gray-300 bg-white'}`}>
+            {tripType === 'one-way' && <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-[#2147c9]" />}
           </span>
           <input
             type="radio"
@@ -1029,9 +1043,9 @@ export default function BookingForm() {
           />
           One Way
         </label>
-        <label className="flex items-center gap-2 text-xs font-bold text-gray-500 hover:text-gray-800 transition-colors cursor-pointer select-none">
-          <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all ${tripType === 'round-trip' ? 'border-gray-900 bg-white' : 'border-gray-300 bg-white'}`}>
-            {tripType === 'round-trip' && <span className="w-2 h-2 rounded-full bg-gray-900" />}
+        <label className="flex items-center gap-1.5 md:gap-2 text-[9px] md:text-xs font-bold text-gray-500 hover:text-gray-800 transition-colors cursor-pointer select-none">
+          <span className={`w-3 h-3 md:w-4 md:h-4 rounded-full border-2 flex items-center justify-center transition-all ${tripType === 'round-trip' ? 'border-[#2147c9] bg-white' : 'border-gray-300 bg-white'}`}>
+            {tripType === 'round-trip' && <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-[#2147c9]" />}
           </span>
           <input
             type="radio"
@@ -1045,28 +1059,28 @@ export default function BookingForm() {
       </div>
 
       {/* Book your next ticket using travler subtitle */}
-      <div className="text-center mb-3 text-xs text-gray-600 font-medium flex items-center justify-center gap-1.5 select-none">
+      <div className="text-center mb-2.5 md:mb-3 text-[9px] md:text-xs text-gray-600 font-medium flex items-center justify-center gap-1 md:gap-1.5 select-none whitespace-nowrap">
         <span>Book your next ticket using</span>
         <span className="inline-flex items-center gap-0.5 font-black tracking-tight">
-          <span className="w-4 h-4 rounded-sm bg-[#c41e1e] text-white text-[10px] flex items-center justify-center font-bold">t</span>
-          <span className="text-[#1e3a8a] text-sm font-black">ravler</span>
+          <span className="w-3 h-3 md:w-4 md:h-4 rounded-sm bg-[#c41e1e] text-white text-[8px] md:text-[10px] flex items-center justify-center font-bold">t</span>
+          <span className="text-[#1e3a8a] text-[11px] md:text-sm font-black">ravler</span>
         </span>
       </div>
 
       {/* 3 Clean White Input Boxes */}
-      <div className="space-y-2.5">
+      <div className="space-y-1.5 md:space-y-2.5">
         {/* From Field */}
-        <div className={`relative bg-white border border-gray-200 rounded-xl p-3 shadow-2xs transition-all ${openDropdown === 'from' ? 'z-40 ring-2 ring-gray-900/10' : 'z-10'}`}>
-          <label className="block text-[10px] font-bold tracking-wider text-gray-400 uppercase mb-0.5">From</label>
+        <div className={`relative bg-white border border-[#cbd5ff] md:border-gray-200 rounded-md md:rounded-xl p-2 md:p-3 shadow-2xs transition-all ${openDropdown === 'from' ? 'z-40 ring-2 ring-gray-900/10' : 'z-10'}`}>
+          <label className="block text-[8px] md:text-[10px] font-bold tracking-wide md:tracking-wider text-gray-500 md:text-gray-400 md:uppercase mb-0.5">From</label>
           <div
             onClick={() => setOpenDropdown(openDropdown === 'from' ? null : 'from')}
-            className="flex items-center justify-between gap-3 cursor-pointer select-none"
+            className="flex items-center justify-between gap-2 md:gap-3 cursor-pointer select-none"
           >
-            <div className="flex items-center gap-3">
-              <Bus className="w-5 h-5 text-gray-400 shrink-0" />
-              <span className="font-black text-gray-900 text-base tracking-tight uppercase">{from}</span>
+            <div className="flex items-center gap-2 md:gap-3">
+              <Bus className="w-3.5 h-3.5 md:w-5 md:h-5 text-gray-500 md:text-gray-400 shrink-0" />
+              <span className={`text-[10px] md:text-base tracking-tight ${from ? 'text-gray-900 font-bold uppercase' : 'text-gray-600 font-medium'}`}>{from || 'e.g. Mombasa'}</span>
             </div>
-            <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${openDropdown === 'from' ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`w-3 h-3 md:w-4 md:h-4 text-gray-400 transition-transform duration-200 ${openDropdown === 'from' ? 'rotate-180' : ''}`} />
           </div>
 
           {openDropdown === 'from' && (
@@ -1113,17 +1127,17 @@ export default function BookingForm() {
         </div>
 
         {/* To Field */}
-        <div className={`relative bg-white border border-gray-200 rounded-xl p-3 shadow-2xs transition-all ${openDropdown === 'to' ? 'z-40 ring-2 ring-gray-900/10' : 'z-10'}`}>
-          <label className="block text-[10px] font-bold tracking-wider text-gray-400 uppercase mb-0.5">To</label>
+        <div className={`relative bg-white border border-[#cbd5ff] md:border-gray-200 rounded-md md:rounded-xl p-2 md:p-3 shadow-2xs transition-all ${openDropdown === 'to' ? 'z-40 ring-2 ring-gray-900/10' : 'z-10'}`}>
+          <label className="block text-[8px] md:text-[10px] font-bold tracking-wide md:tracking-wider text-gray-500 md:text-gray-400 md:uppercase mb-0.5">To</label>
           <div
             onClick={() => setOpenDropdown(openDropdown === 'to' ? null : 'to')}
-            className="flex items-center justify-between gap-3 cursor-pointer select-none"
+            className="flex items-center justify-between gap-2 md:gap-3 cursor-pointer select-none"
           >
-            <div className="flex items-center gap-3">
-              <MapPin className="w-5 h-5 text-gray-400 shrink-0" />
-              <span className="font-black text-gray-900 text-base tracking-tight uppercase">{to}</span>
+            <div className="flex items-center gap-2 md:gap-3">
+              <MapPin className="w-3.5 h-3.5 md:w-5 md:h-5 text-gray-500 md:text-gray-400 shrink-0" />
+              <span className={`text-[10px] md:text-base tracking-tight ${to ? 'text-gray-900 font-bold uppercase' : 'text-gray-600 font-medium'}`}>{to || 'e.g. Nairobi'}</span>
             </div>
-            <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${openDropdown === 'to' ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`w-3 h-3 md:w-4 md:h-4 text-gray-400 transition-transform duration-200 ${openDropdown === 'to' ? 'rotate-180' : ''}`} />
           </div>
 
           {openDropdown === 'to' && (
@@ -1183,19 +1197,19 @@ export default function BookingForm() {
               dateInputRef.current?.click();
             }
           }}
-          className="relative bg-white border border-gray-200 hover:border-gray-300 active:border-gray-400 rounded-xl p-3 shadow-2xs transition-all z-10 cursor-pointer select-none"
+          className="relative bg-white border border-[#cbd5ff] md:border-gray-200 hover:border-gray-300 active:border-gray-400 rounded-md md:rounded-xl p-2 md:p-3 shadow-2xs transition-all z-10 cursor-pointer select-none"
         >
           <div className="flex items-center justify-between mb-0.5 pointer-events-none">
-            <label className="block text-[10px] font-bold tracking-wider text-gray-400 uppercase cursor-pointer">Travel Date</label>
+            <label className="block text-[8px] md:text-[10px] font-bold tracking-wide md:tracking-wider text-gray-500 md:text-gray-400 md:uppercase cursor-pointer">Travel Date</label>
             {date === getLocalDateString(now) && (
-              <span className="text-[9px] font-black text-red-600 bg-red-50 border border-red-200/80 px-1.5 py-0.2 rounded uppercase tracking-wider">
+              <span className="hidden md:inline text-[9px] font-black text-red-600 bg-red-50 border border-red-200/80 px-1.5 py-0.2 rounded uppercase tracking-wider">
                 Today
               </span>
             )}
           </div>
-          <div className="flex items-center gap-3 pointer-events-none">
-            <Calendar className="w-5 h-5 text-gray-400 shrink-0" />
-            <span className="font-black text-gray-900 text-base tracking-tight">
+          <div className="flex items-center gap-2 md:gap-3 pointer-events-none">
+            <Calendar className="w-3.5 h-3.5 md:w-5 md:h-5 text-gray-500 md:text-gray-400 shrink-0" />
+            <span className="font-bold text-gray-900 text-[10px] md:text-base tracking-tight">
               {formattedDisplayDate}
             </span>
           </div>
@@ -1211,7 +1225,7 @@ export default function BookingForm() {
       </div>
 
       {/* Live System Time indicator */}
-      <div className="flex items-center justify-between px-1.5 py-1 text-[11px] text-gray-500 font-semibold select-none">
+      <div className="hidden flex items-center justify-between px-1.5 py-1 text-[11px] text-gray-500 font-semibold select-none">
         <div className="flex items-center gap-1.5">
           <Clock className="w-3.5 h-3.5 text-red-600" />
           <span>Current Time: <strong className="text-gray-800">{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</strong></span>
@@ -1224,7 +1238,7 @@ export default function BookingForm() {
       {/* Pill SEARCH BUS button */}
       <button
         onClick={() => handleSearch()}
-        className="w-full mt-2.5 bg-[#18181b] hover:bg-black active:scale-[0.99] text-white font-extrabold py-3.5 rounded-full transition-all text-sm tracking-wider uppercase shadow-sm flex items-center justify-center cursor-pointer"
+        className="w-full mt-2 md:mt-2.5 bg-[#657ee4] hover:bg-[#526bd4] active:scale-[0.99] text-white font-extrabold py-2 md:py-2.5 rounded-full transition-all text-[9px] tracking-wide md:tracking-wider uppercase shadow-sm flex items-center justify-center cursor-pointer"
       >
         SEARCH BUS
       </button>
@@ -1234,48 +1248,48 @@ export default function BookingForm() {
   const renderResultsStep = () => (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
       {/* Premium Dark Header Bar */}
-      <div className="bg-[#151515] text-white -mx-4 -mt-4 p-4 rounded-t-2xl flex items-center gap-3.5 mb-4 border-b border-neutral-800 shadow-md">
+      <div className="bg-[#2147c9] text-white -mx-2.5 -mt-2.5 p-2.5 rounded-t-xl flex items-center gap-2.5 mb-2 border-b border-[#173aa9] shadow-md">
         <button
           onClick={() => goToStep('search')}
-          className="p-1.5 hover:bg-neutral-800 active:scale-90 rounded-full transition-all text-white shrink-0"
+          className="p-1 hover:bg-blue-700 active:scale-90 rounded-full transition-all text-white shrink-0"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <div className="bg-neutral-800/80 p-2 rounded-xl border border-neutral-700/50 shrink-0">
-          <Bus className="w-5 h-5 text-red-500 fill-red-500" />
+        <div className="bg-blue-300/60 p-1.5 rounded-md border border-blue-100/40 shrink-0">
+          <Bus className="w-4 h-4 text-white" />
         </div>
         <div>
           <h3 className="font-extrabold text-[15px] uppercase tracking-wider leading-tight">{from} - {to}</h3>
-          <p className="text-xs text-neutral-400 font-bold mt-0.5">{date}</p>
+          <p className="text-[10px] text-blue-100 font-medium mt-0.5">{date}</p>
         </div>
       </div>
 
       {/* Filter Chips Row matching Image 2 */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-4 pt-1 -mx-2 px-2 scrollbar-none select-none">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 pt-0 -mx-2.5 px-0 scrollbar-none select-none">
         <button
           onClick={() => goToStep('search')}
-          className="bg-neutral-900 hover:bg-black text-white text-[11px] font-black px-4 py-2 rounded-full shrink-0 shadow-xs transition-all active:scale-95"
+          className="bg-[#2147c9] hover:bg-[#173aa9] text-white text-[11px] font-medium px-3 py-1.5 rounded-full shrink-0 shadow-xs transition-all active:scale-95"
         >
           Modify Trip
         </button>
         <button
           onClick={() => setOpenDropdown(openDropdown === 'pickup-results' ? null : 'pickup-results')}
-          className="bg-white border border-gray-200 hover:border-gray-300 text-gray-700 text-[11px] font-bold px-3.5 py-2 rounded-full shrink-0 flex items-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
+          className="bg-white border border-gray-200 hover:border-gray-300 text-gray-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all active:scale-95 cursor-pointer"
         >
-          <div className="w-4 h-4 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
+          <div className="w-5 h-5 rounded-md bg-[#e7edff] flex items-center justify-center shrink-0">
             <MapPin className="w-2.5 h-2.5 text-gray-700" />
           </div>
-          <span>Boarding: {pickupPoint ? (pickupPoint === 'Other' ? customPickup || 'Other' : pickupPoint) : 'Select'}</span>
+          <span>{pickupPoint ? 'Boarding: ' + (pickupPoint === 'Other' ? customPickup || 'Other' : pickupPoint) : 'Boarding'}</span>
           <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
         </button>
         <button
           onClick={() => setOpenDropdown(openDropdown === 'drop-results' ? null : 'drop-results')}
-          className="bg-white border border-gray-200 hover:border-gray-300 text-gray-700 text-[11px] font-bold px-3.5 py-2 rounded-full shrink-0 flex items-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
+          className="bg-white border border-gray-200 hover:border-gray-300 text-gray-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all active:scale-95 cursor-pointer"
         >
-          <div className="w-4 h-4 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
+          <div className="w-5 h-5 rounded-md bg-[#e7edff] flex items-center justify-center shrink-0">
             <MapPin className="w-2.5 h-2.5 text-gray-700" />
           </div>
-          <span>Dropping: {dropPoint ? (dropPoint === 'Other' ? customDrop || 'Other' : dropPoint) : 'Select'}</span>
+          <span>{dropPoint ? 'Dropping: ' + (dropPoint === 'Other' ? customDrop || 'Other' : dropPoint) : 'Dropping'}</span>
           <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
         </button>
       </div>
@@ -1361,8 +1375,8 @@ export default function BookingForm() {
       )}
 
       {/* Results Header Status */}
-      <div className="flex justify-between items-center text-xs font-bold text-gray-500 mb-3.5 px-1">
-        <span className="uppercase tracking-wider">Search Result</span>
+      <div className="flex justify-between items-center text-[11px] font-semibold text-gray-500 mb-2 px-1">
+        <span>Search Result</span>
         <span>{availableBuses.length} Found</span>
       </div>
 
@@ -1400,7 +1414,7 @@ export default function BookingForm() {
             return (
               <div
                 key={bus.id}
-                className="relative overflow-hidden rounded-2xl bg-white border border-gray-200/90 shadow-xs p-4 sm:p-5 flex flex-col gap-2.5 transition-all hover:shadow-md"
+                className="relative overflow-hidden rounded-xl bg-white border border-gray-200/90 shadow-xs p-2.5 flex flex-col gap-1.5 transition-all hover:shadow-md"
               >
                 {/* Red Diagonal Corner Ribbon: Highway */}
                 <div className="absolute -top-1 -left-1 overflow-hidden w-20 h-20 pointer-events-none z-10">
@@ -1411,7 +1425,7 @@ export default function BookingForm() {
 
                 {/* Top Center Route Pill */}
                 <div className="flex justify-center w-full">
-                  <span className="bg-[#f1f3f5] border border-gray-200/80 text-gray-700 text-[9px] font-black uppercase px-3 py-0.5 rounded-full tracking-wider shadow-2xs">
+                  <span className="bg-[#f7f8fb] border border-gray-200/80 text-gray-500 text-[8px] font-black uppercase px-2 py-0.5 rounded-full tracking-wider shadow-2xs">
                     {routeViaText}
                   </span>
                 </div>
@@ -1420,8 +1434,8 @@ export default function BookingForm() {
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-1">
                   {/* Origin */}
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider">{from}</span>
-                    <span className="text-base sm:text-lg font-black text-gray-900 leading-tight">
+                    <span className="text-[9px] font-extrabold text-gray-500 uppercase tracking-wider">{from}</span>
+                    <span className="text-[13px] font-black text-gray-900 leading-tight">
                       {bus.departureLabel}
                     </span>
                   </div>
@@ -1437,30 +1451,30 @@ export default function BookingForm() {
 
                   {/* Destination */}
                   <div className="flex flex-col items-end text-right">
-                    <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider">{to}</span>
-                    <span className="text-base sm:text-lg font-black text-gray-900 leading-tight">
+                    <span className="text-[9px] font-extrabold text-gray-500 uppercase tracking-wider">{to}</span>
+                    <span className="text-[13px] font-black text-gray-900 leading-tight">
                       {arrivalTime}
                     </span>
                   </div>
                 </div>
 
-                {/* Middle Row: Tahmeed Logo + Vehicle Type + Rating */}
+                {/* Middle Row: Coastbus Logo + Vehicle Type + Rating */}
                 <div className="flex items-center justify-between pt-1">
                   <div className="flex items-center gap-2">
                     <img
-                      src="/tahmeed-logo.svg"
-                      alt="Tahmeed"
-                      className="w-9 h-9 object-contain shrink-0 drop-shadow-2xs"
+                      src="/coastbus-logo.png"
+                      alt="Coastbus"
+                      className="w-8 h-5 object-contain shrink-0 drop-shadow-2xs"
                     />
                   </div>
 
-                  <span className="text-[11px] font-bold text-gray-600 tracking-wide uppercase">
-                    {bus.vehicleType}
+                  <span className="text-[8px] font-medium text-gray-500 tracking-tight text-center">
+                    Luxury Coach - Extra Legroom, Charging, WiFi, Water
                   </span>
 
                   <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 text-[10px] font-black text-emerald-700 shadow-2xs">
                     <Star className="w-2.5 h-2.5 fill-emerald-600 text-emerald-600" />
-                    {bus.rating || '5.0'}
+                    0.0
                   </span>
                 </div>
 
@@ -1469,20 +1483,8 @@ export default function BookingForm() {
 
                 {/* Bottom Row: Fares Left + Seats Left & View Seats Right */}
                 <div className="flex items-end justify-between pt-0.5">
-                  {/* Left Column: Fares */}
+                  {/* Screenshoted fare row */}
                   <div className="flex flex-col gap-0.5 text-xs">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-slate-500 font-semibold text-[11px]">Vip:</span>
-                      <span className="text-[#dc2626] font-black text-xs sm:text-sm">
-                        {formatMoney(Number(bus.vipFare) * tripMultiplier)}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-slate-500 font-semibold text-[11px]">Bclass:</span>
-                      <span className="text-[#dc2626] font-black text-xs sm:text-sm">
-                        {formatMoney(Number(bus.businessFare || bus.vipFare) * tripMultiplier)}
-                      </span>
-                    </div>
                     <div className="flex items-center gap-1.5">
                       <span className="text-slate-500 font-semibold text-[11px]">Normal:</span>
                       <span className="text-[#dc2626] font-black text-xs sm:text-sm">
@@ -1498,7 +1500,7 @@ export default function BookingForm() {
                     </span>
                     <button
                       onClick={() => handleViewSeats(bus)}
-                      className="bg-black hover:bg-neutral-800 text-white font-black text-xs px-5 py-2 rounded-full transition-all active:scale-95 shadow-sm hover:shadow-md cursor-pointer"
+                      className="bg-[#2147c9] hover:bg-[#173aa9] text-white font-black text-[10px] px-3 py-1.5 rounded-full transition-all active:scale-95 shadow-sm hover:shadow-md cursor-pointer"
                     >
                       View Seats
                     </button>
@@ -1720,13 +1722,13 @@ export default function BookingForm() {
         Book Now
       </button>
       <p className="text-center text-xs text-gray-400 font-bold tracking-widest uppercase mt-4">
-        Authorized by Tahmeed East Africa
+                Authorized by Coastbus East Africa
       </p>
     </div>
   );
 
   return (
-    <div className="p-3.5 bg-[#f4f5f7] rounded-2xl border border-gray-200/70 shadow-2xs mx-3 my-3 overflow-visible relative z-10">
+    <div className="p-1.5 md:p-2.5 bg-[#f2f4ff] md:bg-white rounded-xl border border-[#e7eafb] shadow-[0_2px_10px_rgba(39,65,150,0.05)] mx-2 md:mx-3 mt-0 md:my-2 mb-1.5 md:mb-2 overflow-visible relative z-10">
       {/* Click-away overlay for custom dropdown lists */}
       {openDropdown && (
         <div

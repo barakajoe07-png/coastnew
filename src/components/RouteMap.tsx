@@ -342,7 +342,7 @@ export default function RouteMap() {
             <Map className="w-4.5 h-4.5" />
           </div>
           <div>
-            <h3 className="font-extrabold text-xs text-gray-900 tracking-tight">Tahmeed Live Route Explorer</h3>
+            <h3 className="font-extrabold text-xs text-gray-900 tracking-tight">Coastbus Live Route Explorer</h3>
             <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">East Africa Transit Network</p>
           </div>
         </div>

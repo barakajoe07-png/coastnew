@@ -60,10 +60,10 @@ export default function PopularRoutesList() {
             GET BUS TICKETS
           </span>
           <h2 className="text-base font-bold text-gray-950 tracking-tight">
-            Tahmeed Online Booking
+            Coastbus Online Booking
           </h2>
           <p className="text-[11px] text-gray-500 max-w-xs mx-auto leading-relaxed mt-0.5">
-            Experience comfortable, safe, and punctual luxury coach travel across Kenya and Uganda with Tahmeed.
+            Experience comfortable, safe, and punctual luxury coach travel across Kenya and Uganda with Coastbus.
           </p>
         </div>
 

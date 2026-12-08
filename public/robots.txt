@@ -1,5 +1,5 @@
-# Tahmeed Online Booking
+# Coastbus Online Booking
 User-agent: *
 Allow: /
 
-Sitemap: https://tahmeedbooking.com/sitemap.xml
+Sitemap: https://coastbusbooking.co.ke/sitemap.xml

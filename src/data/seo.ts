@@ -1,13 +1,13 @@
-import { routesData, type RouteData } from './routes';
+import { routesData, type RouteData } from './routes.ts';
 
 /** Canonical production origin. Every absolute URL in metadata and the sitemap uses this. */
-export const SITE_URL = 'https://tahmeedbooking.com';
-export const SITE_NAME = 'Tahmeed Online Booking';
-export const BRAND = 'Tahmeed';
-export const WHATSAPP_NUMBER = '254182150889';
+export const SITE_URL = 'https://coastbusbooking.co.ke';
+export const SITE_NAME = 'Coastbus Online Booking';
+export const BRAND = 'Coastbus';
+export const WHATSAPP_NUMBER = '254184713082';
 export const SUPPORT_EMAIL = 'info@tahmeedbooking.com';
-export const LOGO_URL = `${SITE_URL}/tahmeed-logo.svg`;
-export const OG_IMAGE_URL = `${SITE_URL}/tahmeed-logo.svg`;
+export const LOGO_URL = `${SITE_URL}/coastbus-logo.png`;
+export const OG_IMAGE_URL = `${SITE_URL}/coastbus-logo.png`;
 export const CURRENCY = 'KES';
 
 /** Cities outside Kenya that appear in the route network. */
@@ -103,11 +103,11 @@ const nairobiKampala = routesData.find((r) => r.origin === 'Nairobi' && r.destin
 /** Site-wide FAQ, reused by the FAQ page and its FAQPage structured data. */
 export const siteFaqs: Faq[] = [
   {
-    q: 'How do I book a Tahmeed bus ticket online?',
-    a: 'Open the booking form on the Tahmeed home page, pick your departure city, destination and travel date, then tap search. Choose a departure time, select your seats on the interactive seat map, add passenger and pickup details, and confirm. Your completed booking request is sent straight to a Tahmeed booking agent on WhatsApp for instant ticketing.',
+    q: 'How do I book a Coastbus bus ticket online?',
+    a: 'Open the booking form on the Coastbus home page, pick your departure city, destination and travel date, then tap search. Choose a departure time, select your seats on the interactive seat map, add passenger and pickup details, and confirm. Your completed booking request is sent straight to a Coastbus booking agent on WhatsApp for instant ticketing.',
   },
   {
-    q: 'How much does a Tahmeed bus ticket cost?',
+    q: 'How much does a Coastbus bus ticket cost?',
     a: `Fares depend on the route and seat class. Short hops such as Mombasa to Mtwapa start at ${fareLabel(cheapest.fare)}, ${nairobiMombasa.origin} to ${nairobiMombasa.destination} runs ${fareLabel(nairobiMombasa.fare)}, and cross-border trips such as Nairobi to Kampala run ${fareLabel(nairobiKampala.fare)}. The full price list for all ${routesData.length} routes is published on the bus fares page.`,
   },
   {
@@ -119,19 +119,19 @@ export const siteFaqs: Faq[] = [
     a: `The Nairobi to Mombasa fare is ${fareLabel(nairobiMombasa.fare)} depending on seat class, and the trip takes about ${nairobiMombasa.duration}. Mombasa to Nairobi is priced the same way.`,
   },
   {
-    q: 'Does Tahmeed run cross-border buses to Uganda?',
+    q: 'Does Coastbus run cross-border buses to Uganda?',
     a: `Yes. Nairobi to Kampala is ${fareLabel(nairobiKampala.fare)} and takes ${nairobiKampala.duration}. Eldoret to Kampala is also available, and the return leg from Kampala to Nairobi can be booked the same way.`,
   },
   {
-    q: 'How many routes can I book on Tahmeed?',
-    a: `Tahmeed covers ${routesData.length} city-pair routes across Kenya and into Uganda, connecting hubs such as Nairobi, Mombasa, Kisumu, Eldoret, Nakuru, Malindi, Lamu, Mtwapa and Kampala. Every route has its own page with fares, journey time and a booking link in the route directory.`,
+    q: 'How many routes can I book on Coastbus?',
+    a: `Coastbus covers ${routesData.length} city-pair routes across Kenya and into Uganda, connecting hubs such as Nairobi, Mombasa, Kisumu, Eldoret, Nakuru, Malindi, Lamu, Mtwapa and Kampala. Every route has its own page with fares, journey time and a booking link in the route directory.`,
   },
   {
     q: 'How long does the journey take?',
     a: 'Journey times range from about an hour on short coastal hops such as Mombasa to Mtwapa up to 15–17 hours on the longest cross-country trips such as Busia to Mombasa. The exact duration for your route is listed on its route page and on the fares table.',
   },
   {
-    q: 'What time do Tahmeed buses depart?',
+    q: 'What time do Coastbus buses depart?',
     a: 'Long-distance trips of ten hours or more are scheduled as overnight departures, generally between 9:30 PM and 10:15 PM. Shorter routes have several daytime and evening options, typically 8:30 AM, 11:00 AM, 3:00 PM, 6:00 PM and late evening. Live departure options for your date appear as soon as you search.',
   },
   {
@@ -144,7 +144,7 @@ export const siteFaqs: Faq[] = [
   },
   {
     q: 'What amenities are on board?',
-    a: 'Tahmeed coaches are fitted with free Wi-Fi, power outlets at the seats, extra legroom and VIP seating in the front rows, with reclining seats and onboard entertainment on the long-distance fleet.',
+    a: 'Coastbus coaches are fitted with free Wi-Fi, power outlets at the seats, extra legroom and VIP seating in the front rows, with reclining seats and onboard entertainment on the long-distance fleet.',
   },
   {
     q: 'Which pickup points can I board from?',
@@ -152,14 +152,14 @@ export const siteFaqs: Faq[] = [
   },
   {
     q: 'How do I get my ticket after booking?',
-    a: `Your booking is confirmed by a Tahmeed agent on WhatsApp at +${WHATSAPP_NUMBER}, and you can reprint a confirmed ticket at any time from the Print Ticket tab in the app.`,
+    a: `Your booking is confirmed by a Coastbus agent on WhatsApp at +${WHATSAPP_NUMBER}, and you can reprint a confirmed ticket at any time from the Print Ticket tab in the app.`,
   },
   {
     q: 'How do I change or cancel a booking?',
-    a: `Message the Tahmeed booking team on WhatsApp at +${WHATSAPP_NUMBER} or email ${SUPPORT_EMAIL} with your booking details and they will confirm what is possible for your departure.`,
+    a: `Message the Coastbus booking team on WhatsApp at +${WHATSAPP_NUMBER} or email ${SUPPORT_EMAIL} with your booking details and they will confirm what is possible for your departure.`,
   },
   {
-    q: 'How do I contact Tahmeed customer support?',
+    q: 'How do I contact Coastbus customer support?',
     a: `WhatsApp is the fastest channel — message +${WHATSAPP_NUMBER} for booking help, seat availability and schedule questions. For general enquiries and feedback, email ${SUPPORT_EMAIL}.`,
   },
 ];
@@ -189,7 +189,7 @@ export const routeFaqs = (route: RouteData): Faq[] => {
     },
     {
       q: `How do I book a ${route.origin} to ${route.destination} bus ticket online?`,
-      a: `Open the Tahmeed booking form with ${route.origin} and ${route.destination} pre-selected, choose your date and departure, pick your seats on the seat map, add passenger and pickup details, and confirm. A booking agent completes the ticket with you on WhatsApp at +${WHATSAPP_NUMBER}.`,
+      a: `Open the Coastbus booking form with ${route.origin} and ${route.destination} pre-selected, choose your date and departure, pick your seats on the seat map, add passenger and pickup details, and confirm. A booking agent completes the ticket with you on WhatsApp at +${WHATSAPP_NUMBER}.`,
     },
   ];
   if (back) {

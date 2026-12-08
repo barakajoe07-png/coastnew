@@ -21,7 +21,7 @@ export interface CoachRow {
   right: (SeatDefinition | null)[];
 }
 
-// Layout matching the real Tahmeed Coach screenshot:
+// Layout matching the real Coastbus Coach screenshot:
 // Row 1: Right has B, C behind steering wheel; Left is Door
 // Row 2: Left has A behind door; Right has 1, 2
 // Rows 3-11: 4 seats per row (left 2, right 2)
@@ -203,12 +203,12 @@ export default function BusSeatLayout({
     const isSelected = selectedSeats.includes(seat.id);
 
     // Color definitions per category
-    let shellColor  = '#1677ff'; // Normal: vibrant Tahmeed blue
+    let shellColor  = '#1677ff'; // Normal: vibrant Coastbus blue
     let strokeColor = '#1677ff';
     let textColor   = '#1677ff';
 
     if (seat.category === 'vip') {
-      shellColor  = '#ff7a00'; // VIP: Tahmeed orange
+      shellColor  = '#ff7a00'; // VIP: Coastbus orange
       strokeColor = '#ff7a00';
       textColor   = '#ea580c';
     } else if (seat.category === 'business') {
@@ -224,7 +224,7 @@ export default function BusSeatLayout({
     }
 
     if (isSelected) {
-      shellColor  = '#dc2626'; // Selected: Vibrant Tahmeed Red
+      shellColor  = '#dc2626'; // Selected: Vibrant Coastbus Red
       strokeColor = '#dc2626';
       textColor   = '#ffffff';
     }

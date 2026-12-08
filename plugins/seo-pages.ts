@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
-import type { RouteData } from '../src/data/routes';
+import type { RouteData } from '../src/data/routes.ts';
 import {
   BOOKING_PATH,
   BRAND,
@@ -37,7 +37,7 @@ import {
   routePriority,
   siteFaqs,
   type Faq,
-} from '../src/data/seo';
+} from '../src/data/seo.ts';
 
 interface GeneratedPage {
   /** Site-relative URL, always with a trailing slash. */
@@ -237,8 +237,8 @@ const shell = ({ url, title, description, keywords, trail, schemas, body }: Shel
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#b90812">
 <link rel="canonical" href="${abs(url)}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg">
+<link rel="icon" type="image/jpeg" href="/coastbus-favicon.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="/coastbus-favicon.jpg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(SITE_NAME)}">
 <meta property="og:locale" content="en_KE">
@@ -256,7 +256,7 @@ const shell = ({ url, title, description, keywords, trail, schemas, body }: Shel
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/tahmeed-logo.svg" alt="${esc(BRAND)} logo" width="34" height="34" style="border-radius:6px">${esc(BRAND)}</a>
+    <a class="brand" href="/"><img src="/coastbus-logo.png" alt="${esc(BRAND)} logo" width="34" height="34" style="border-radius:6px">${esc(BRAND)}</a>
     <nav class="site">${navLinks
       .map(([href, label]) => `<a href="${href}"${href === url ? ' aria-current="page"' : ''}>${esc(label)}</a>`)
       .join('')}</nav>
@@ -370,7 +370,7 @@ const routePage = (route: RouteData): GeneratedPage => {
     )}, and you choose your own seat before you pay.</p>
     <p><a class="cta" href="${bookingAppLink(route)}">Book ${esc(pair)} online</a>
        <a class="cta alt" href="${whatsappLink(
-         `Hello Tahmeed, I would like to book a bus ticket from ${route.origin} to ${route.destination}.`,
+         `Hello Coastbus, I would like to book a bus ticket from ${route.origin} to ${route.destination}.`,
        )}" rel="noopener">Book on WhatsApp</a></p>
 
     <h2>${esc(pair)} bus fares</h2>
@@ -528,7 +528,7 @@ ${faqBlock(faqs, 'Bus fare questions')}
       url: FARES_PATH,
       title: `${BRAND} Bus Fares & Ticket Prices — All Routes in ${CURRENCY} | ${SITE_NAME}`,
       description: `Complete ${BRAND} bus fare list: standard and VIP ticket prices in ${CURRENCY} for all ${allRoutes.length} routes across Kenya and to Uganda, with journey times and instant online booking.`,
-      keywords: `tahmeed bus fares, tahmeed ticket prices, bus fare kenya, nairobi mombasa bus fare, nairobi kampala bus price, bus ticket prices kenya, tahmeed booking price`,
+      keywords: `coastbus bus fares, coastbus ticket prices, bus fare kenya, nairobi mombasa bus fare, nairobi kampala bus price, bus ticket prices kenya, coastbus booking price`,
       trail: [
         ['/', 'Home'],
         [FARES_PATH, 'Bus fares'],
@@ -601,7 +601,7 @@ const bookingPage = (): GeneratedPage => {
       BRAND,
     )} bus ticket takes a couple of minutes from your phone: choose your route and date, pick your seat on a live seat map, and confirm with a booking agent on WhatsApp. No account, no app download.</p>
     <p><a class="cta" href="/">Start booking now</a><a class="cta alt" href="${whatsappLink(
-      'Hello Tahmeed, I would like help booking a bus ticket.',
+      'Hello Coastbus, I would like help booking a bus ticket.',
     )}" rel="noopener">Book on WhatsApp</a></p>
 
     <h2>Booking step by step</h2>
@@ -652,7 +652,7 @@ ${faqBlock(faqs, 'Booking questions')}
       url: BOOKING_PATH,
       title: `How to Book a ${BRAND} Bus Ticket Online | Step-by-Step Guide`,
       description: `Book a ${BRAND} bus ticket online in minutes: choose your route and date, compare standard and VIP fares, pick your seat on a live seat map and confirm instantly on WhatsApp.`,
-      keywords: `book tahmeed bus ticket online, tahmeed booking, online bus booking kenya, how to book bus ticket kenya, tahmeed online booking, bus ticket booking whatsapp`,
+      keywords: `book coastbus bus ticket online, coastbus booking, online bus booking kenya, how to book bus ticket kenya, coastbus online booking, bus ticket booking whatsapp`,
       trail: [
         ['/', 'Home'],
         [BOOKING_PATH, 'How to book'],
@@ -687,7 +687,7 @@ const faqPage = (): GeneratedPage => {
       BRAND,
     )} bus tickets online: what tickets cost, how seat classes differ, when buses leave, where you can board, and how to reach a human when you need one.</p>
     <p><a class="cta" href="/">Book a ticket</a><a class="cta alt" href="${whatsappLink(
-      'Hello Tahmeed, I have a question about booking.',
+      'Hello Coastbus, I have a question about booking.',
     )}" rel="noopener">Ask on WhatsApp</a></p>
 ${faqBlock(siteFaqs, 'Frequently asked questions')}
     <h2>Still need help?</h2>
@@ -707,7 +707,7 @@ ${faqBlock(siteFaqs, 'Frequently asked questions')}
       url: FAQ_PATH,
       title: `${BRAND} Booking FAQ | Bus Fares, Seats, Schedules & Support`,
       description: `Frequently asked questions about ${BRAND} online bus booking — ticket prices in ${CURRENCY}, standard vs VIP seats, departure times, pickup points, round trips and customer support.`,
-      keywords: `tahmeed faq, tahmeed booking questions, bus booking help kenya, tahmeed bus fares questions, tahmeed customer care, bus ticket faq kenya`,
+      keywords: `coastbus faq, coastbus booking questions, bus booking help kenya, coastbus bus fares questions, coastbus customer care, bus ticket faq kenya`,
       trail: [
         ['/', 'Home'],
         [FAQ_PATH, 'FAQ'],
@@ -747,7 +747,7 @@ ${faqBlock(faqs, 'Route questions')}
       url: ROUTES_PATH,
       title: `All ${BRAND} Bus Routes in Kenya & East Africa | Fares & Schedules`,
       description: `Every ${BRAND} bus route — ${allRoutes.length} city pairs across Kenya and to Uganda with fares in ${CURRENCY}, journey times and online booking for each route.`,
-      keywords: `tahmeed bus routes, bus routes kenya, nairobi bus routes, mombasa bus routes, kenya bus network, tahmeed destinations, bus to kampala`,
+      keywords: `coastbus bus routes, bus routes kenya, nairobi bus routes, mombasa bus routes, kenya bus network, coastbus destinations, bus to kampala`,
       trail: [
         ['/', 'Home'],
         [ROUTES_PATH, 'Routes'],
@@ -833,7 +833,7 @@ export const buildFiles = (lastmod = '2026-10-16') => {
 export default function seoPages(): Plugin {
   let outDir = 'dist';
   return {
-    name: 'tahmeed-seo-pages',
+    name: 'coastbus-seo-pages',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
     },

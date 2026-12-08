@@ -1,55 +1,56 @@
-export default function TravelBanner() {
+type TravelBannerProps = {
+  destination: string;
+  image: string;
+  variant: 'yellow' | 'green';
+};
+
+export default function TravelBanner({ destination, image, variant }: TravelBannerProps) {
+  const palette = variant === 'yellow'
+    ? {
+        background: 'from-[#facc15] via-[#f59e0b] to-[#eab308]',
+        title: 'text-[#8b1111]',
+        button: 'bg-[#d71920] hover:bg-[#b9151b]',
+      }
+    : {
+        background: 'from-[#b7d72c] via-[#8ebc1d] to-[#6a9d1b]',
+        title: 'text-[#183e22]',
+        button: 'bg-[#d71920] hover:bg-[#b9151b]',
+      };
+
   return (
-    <div className="px-3 py-1.5 w-full max-w-lg mx-auto">
-      <div className="relative rounded-2xl overflow-hidden shadow-sm h-36 sm:h-40 bg-gradient-to-r from-[#eab308] via-[#f59e0b] to-[#d97706] select-none">
-        {/* Coach background photo with multiply blend */}
-        <img
-          src="/fleet/tahmeed-modern-coach.jpeg"
-          alt="Tahmeed Coach"
-          className="w-full h-full object-cover mix-blend-multiply opacity-35"
-        />
+    <div className={'relative h-[120px] md:h-[104px] overflow-hidden rounded-lg bg-gradient-to-r ' + palette.background + ' shadow-[0_2px_8px_rgba(34,55,140,0.12)]'}>
+      <img
+        src={image}
+        alt={'Coastbus Coach travelling to ' + destination}
+        className="absolute inset-0 h-full w-full object-cover opacity-60 mix-blend-multiply"
+        loading="lazy"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/5 via-transparent to-black/10" />
 
-        <div className="absolute inset-0 p-3.5 sm:p-4 flex flex-col justify-between">
-          {/* Top Row: Logo & Tagline */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <img src="/tahmeed-logo.svg" alt="Tahmeed" className="w-6 h-6 object-contain" />
-              <div className="flex flex-col">
-                <span className="font-black text-xs uppercase tracking-wider text-[#7f1d1d] leading-none">
-                  TAHMEED
-                </span>
-                <span className="text-[6.5px] font-extrabold text-[#92400e] tracking-tight">
-                  COACH KENYA
-                </span>
-              </div>
-            </div>
-
-            <span className="text-[10px] sm:text-xs font-bold text-[#8b1111] tracking-tight text-right truncate">
-              Buy your travel tickets hustle free
-            </span>
-          </div>
-
-          {/* Middle/Bottom: White Border Frame + Destination + Red Button */}
-          <div className="relative pt-1">
-            {/* White outline accent framing the destination title */}
-            <div className="border-t-2 border-l-2 border-white/95 rounded-tl-xl pl-2 pt-1.5 mb-1 max-w-[65%]">
-              <h3 className="font-black text-lg sm:text-2xl text-[#8b1111] uppercase tracking-tight leading-none drop-shadow-2xs">
-                TRAVEL TO MOMBASA
-              </h3>
-            </div>
-
-            {/* Red Pill Button positioned on the right */}
-            <div className="flex justify-end -mt-7 sm:-mt-8">
-              <a
-                href="https://wa.me/254182150889?text=Hello%20Tahmeed,%20I%20want%20to%20book%20a%20ticket%20to%20Mombasa"
-                target="_blank"
-                rel="noreferrer"
-                className="bg-[#8b1111] hover:bg-[#730d0d] active:scale-95 text-white text-[10px] sm:text-xs font-extrabold px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full uppercase tracking-wider shadow-md transition-all shrink-0 cursor-pointer"
-              >
-                BOOK YOUR TICKET
-              </a>
+      <div className="absolute inset-0 flex flex-col justify-between p-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1">
+            <img src="/coastbus-logo.png" alt="Coastbus" className="h-5 w-14 object-contain" />
+            <div className="flex flex-col leading-none">
+              <span className={'text-[8px] font-black uppercase tracking-wide ' + palette.title}>COASTBUS</span>
+              <span className="text-[5px] font-extrabold tracking-tight text-[#4a3a17]">COACH KENYA</span>
             </div>
           </div>
+          <span className={'text-[7px] font-extrabold ' + palette.title}>Buy your travel tickets hustle free</span>
+        </div>
+
+        <div className="flex items-end justify-between gap-2">
+          <div className={'border-l-2 border-t-2 border-white/90 rounded-tl-lg pl-1.5 pt-1 ' + palette.title}>
+            <h3 className="text-[16px] font-black uppercase leading-none tracking-tight">TRAVEL TO {destination}</h3>
+          </div>
+          <a
+            href={'https://wa.me/254184713082?text=Hello%20Coastbus,%20I%20want%20to%20book%20a%20ticket%20to%20' + encodeURIComponent(destination)}
+            target="_blank"
+            rel="noreferrer"
+            className={'shrink-0 rounded-full px-2.5 py-1 text-[6px] font-extrabold uppercase tracking-wide text-white shadow-sm transition-colors ' + palette.button}
+          >
+            BOOK YOUR TICKET
+          </a>
         </div>
       </div>
     </div>

@@ -17,35 +17,35 @@ const FAQ_DATA = [
     id: 'print',
     question: 'How do I print or track my ticket?',
     answer: 'To print or track your ticket, please click the "Print" tab in the bottom navigation. Simply enter your Reference Number (received via SMS or Email) to instantly preview or download your boarding pass. If you cannot find your reference, our 24/7 support team can retrieve and print your ticket directly for you!',
-    waLink: 'https://wa.me/254182150889?text=Hi%20Tahmeed!%20I%20need%20help%20printing%20or%20tracking%20my%20bus%20ticket.',
+    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20need%20help%20printing%20or%20tracking%20my%20bus%20ticket.',
     waLabel: 'Chat Now'
   },
   {
     id: 'fares',
     question: 'Coach ticket fares and discounts',
     answer: 'Our executive express coach ticket fares vary by destination. For instance, Nairobi to Mombasa is KES 1700–2200, Nairobi to Kampala is KES 3500–4500, and Nairobi to Kilifi is KES 2500–3000! Children under 3 travel free if sitting on a guardian\'s lap. Want to check group discounts or seasonal promo codes?',
-    waLink: 'https://wa.me/254182150889?text=Hi%20Tahmeed!%20I%20would%20like%20to%20inquire%20about%20ticket%20fares%20and%20group%20discounts.',
+    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20would%20like%20to%20inquire%20about%20ticket%20fares%20and%20group%20discounts.',
     waLabel: 'Chat Now'
   },
   {
     id: 'baggage',
     question: 'Baggage limits and cargo shipping',
     answer: 'Each passenger is entitled to 1 piece of free hand luggage up to 15kg. Extra weight, large boxes, or special cargo are transported at highly affordable rates in our spacious undercarriage hold. For secure parcel delivery, cargo logistics, or shipping rates, our dedicated shipping agents are ready to assist.',
-    waLink: 'https://wa.me/254182150889?text=Hi%20Tahmeed!%20I%20have%20an%20inquiry%20about%20passenger%20baggage%20limits%20or%20parcel%20cargo%20shipping.',
+    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20have%20an%20inquiry%20about%20passenger%20baggage%20limits%20or%20parcel%20cargo%20shipping.',
     waLabel: 'Chat Now'
   },
   {
     id: 'refunds',
     question: 'Cancellations, refunds and rescheduling',
     answer: 'Ticket cancellations made at least 24 hours prior to departure are eligible for a partial refund or can be rescheduled to any future date free of charge. Same-day rescheduling is subject to a 10% re-booking fee. Need to reschedule or cancel a booked seat?',
-    waLink: 'https://wa.me/254182150889?text=Hi%20Tahmeed!%20I%20need%20to%20change%20the%20travel%20date%20or%20cancel%20my%20booking.',
+    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20need%20to%20change%20the%20travel%20date%20or%20cancel%20my%20booking.',
     waLabel: 'Chat Now'
   },
   {
     id: 'care',
     question: 'Connect with Live Customer Support',
-    answer: 'You can directly dial our 24/7 support hotline at +254 182 150 889, or tap below to launch an instant live chat with our customer support desk for immediate help with booking, seat selection, or status updates.',
-    waLink: 'https://wa.me/254182150889?text=Hi%20Tahmeed%20Support!%20I%20need%20immediate%20assistance%20with%20my%20bus%20booking.',
+    answer: 'You can directly dial our 24/7 support hotline at +254 184 713 082, or tap below to launch an instant live chat with our customer support desk for immediate help with booking, seat selection, or status updates.',
+    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus%20Support!%20I%20need%20immediate%20assistance%20with%20my%20bus%20booking.',
     waLabel: 'Chat Now'
   }
 ];
@@ -88,7 +88,7 @@ export default function FloatingWhatsApp() {
     {
       id: 'welcome',
       sender: 'bot',
-      text: 'Hello! Welcome to Tahmeed Online Booking support. I am your virtual assistant.\n\nHow can I help you today? Select one of our common questions below, or type your query.',
+      text: 'Hello! Welcome to Coastbus Online Booking support. I am your virtual assistant.\n\nHow can I help you today? Select one of our common questions below, or type your query.',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -175,7 +175,7 @@ export default function FloatingWhatsApp() {
       setIsTyping(false);
       
       const randomReqNum = `REQ-${Math.floor(1000 + Math.random() * 9000)}`;
-      const prefilledWaUrl = `https://wa.me/254182150889?text=${encodeURIComponent(`Hi Tahmeed support! I need assistance with Request #${randomReqNum} regarding: ` + textToSend)}`;
+      const prefilledWaUrl = `https://wa.me/254184713082?text=${encodeURIComponent(`Hi Coastbus support! I need assistance with Request #${randomReqNum} regarding: ` + textToSend)}`;
       
       const botMsg: ChatMessage = {
         id: `bot-${Date.now()}`,
@@ -196,7 +196,7 @@ export default function FloatingWhatsApp() {
       {
         id: 'welcome',
         sender: 'bot',
-        text: 'Hello! Welcome to Tahmeed Online Booking support. I am your virtual assistant.\n\nHow can I help you today? Select one of our common questions below, or type your query.',
+        text: 'Hello! Welcome to Coastbus Online Booking support. I am your virtual assistant.\n\nHow can I help you today? Select one of our common questions below, or type your query.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       }
     ]);
@@ -208,7 +208,7 @@ export default function FloatingWhatsApp() {
       <button 
         id="chat-bot-launcher"
         onClick={toggleChat}
-        className="fixed bottom-18 right-4 bg-black hover:bg-neutral-900 text-white w-12 h-12 rounded-full shadow-lg z-50 transition-all duration-200 hover:scale-105 flex items-center justify-center border border-white/20 group cursor-pointer"
+        className="fixed bottom-18 right-4 bg-[#2147c9] hover:bg-[#173aa9] text-white w-12 h-12 rounded-full shadow-lg z-50 transition-all duration-200 hover:scale-105 flex items-center justify-center border border-white/20 group cursor-pointer"
         aria-label="Toggle Customer Care Chatbot"
       >
         {isOpen ? (
@@ -243,7 +243,7 @@ export default function FloatingWhatsApp() {
                   <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-[#151515]" />
                 </div>
                 <div>
-                  <h4 className="font-extrabold text-xs tracking-tight uppercase text-white">Tahmeed Virtual Agent</h4>
+                  <h4 className="font-extrabold text-xs tracking-tight uppercase text-white">Coastbus Virtual Agent</h4>
                   <p className="text-[10px] text-amber-400 font-bold tracking-wider uppercase flex items-center gap-1 mt-0.5">
                     Online • 24/7 Dispatch
                   </p>
@@ -371,7 +371,7 @@ export default function FloatingWhatsApp() {
                 type="text"
                 value={customInput}
                 onChange={(e) => setCustomInput(e.target.value)}
-                placeholder="Ask Tahmeed anything..."
+                placeholder="Ask Coastbus anything..."
                 className="flex-1 bg-slate-50 border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-hidden text-xs rounded-xl py-2.5 px-3.5 font-semibold placeholder-gray-400 text-slate-800 transition-colors"
               />
               <button

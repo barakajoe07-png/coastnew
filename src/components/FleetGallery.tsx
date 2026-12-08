@@ -3,22 +3,22 @@ import { ChevronLeft, ChevronRight, Sparkles, ShieldCheck, Armchair } from 'luci
 
 const FLEET_SLIDES = [
   {
-    image: '/tahmeed-bus-interior.jpg',
+    image: '/coastbus-bus-interior.jpg',
     title: 'Executive VIP Leather Recliners',
     description: 'Ultra-wide 2x1 leather recliners with 140° recline, individual armrests, and footrests for first-class comfort.',
   },
   {
-    image: '/tahmeed-interior-led.jpg',
+    image: '/coastbus-interior-led.jpg',
     title: 'Ambient Mood Lighting & Climate Control',
     description: 'Soothing interior LED atmosphere with personalized AC vents and overhead reading lamps for peaceful night travel.',
   },
   {
-    image: '/tahmeed-interior-screens.jpg',
+    image: '/coastbus-interior-screens.jpg',
     title: 'Personal In-Seat Entertainment',
     description: 'High-definition seatback entertainment screens, high-speed Wi-Fi, and individual USB fast-charging ports.',
   },
   {
-    image: '/fleet/tahmeed-scania-front.jpeg',
+    image: '/fleet/coastbus-scania-front.jpeg',
     title: 'Modern Scania Coach Fleet',
     description: 'State-of-the-art European Scania coaches with advanced electronic stability control and smooth air suspension.',
   },
