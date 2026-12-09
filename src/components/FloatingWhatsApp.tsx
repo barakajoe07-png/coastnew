@@ -17,35 +17,35 @@ const FAQ_DATA = [
     id: 'print',
     question: 'How do I print or track my ticket?',
     answer: 'To print or track your ticket, please click the "Print" tab in the bottom navigation. Simply enter your Reference Number (received via SMS or Email) to instantly preview or download your boarding pass. If you cannot find your reference, our 24/7 support team can retrieve and print your ticket directly for you!',
-    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20need%20help%20printing%20or%20tracking%20my%20bus%20ticket.',
+    waLink: 'https://wa.me/254135359244?text=Hi%20Coastbus!%20I%20need%20help%20printing%20or%20tracking%20my%20bus%20ticket.',
     waLabel: 'Chat Now'
   },
   {
     id: 'fares',
     question: 'Coach ticket fares and discounts',
     answer: 'Our executive express coach ticket fares vary by destination. For instance, Nairobi to Mombasa is KES 1700–2200, Nairobi to Kampala is KES 3500–4500, and Nairobi to Kilifi is KES 2500–3000! Children under 3 travel free if sitting on a guardian\'s lap. Want to check group discounts or seasonal promo codes?',
-    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20would%20like%20to%20inquire%20about%20ticket%20fares%20and%20group%20discounts.',
+    waLink: 'https://wa.me/254135359244?text=Hi%20Coastbus!%20I%20would%20like%20to%20inquire%20about%20ticket%20fares%20and%20group%20discounts.',
     waLabel: 'Chat Now'
   },
   {
     id: 'baggage',
     question: 'Baggage limits and cargo shipping',
     answer: 'Each passenger is entitled to 1 piece of free hand luggage up to 15kg. Extra weight, large boxes, or special cargo are transported at highly affordable rates in our spacious undercarriage hold. For secure parcel delivery, cargo logistics, or shipping rates, our dedicated shipping agents are ready to assist.',
-    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20have%20an%20inquiry%20about%20passenger%20baggage%20limits%20or%20parcel%20cargo%20shipping.',
+    waLink: 'https://wa.me/254135359244?text=Hi%20Coastbus!%20I%20have%20an%20inquiry%20about%20passenger%20baggage%20limits%20or%20parcel%20cargo%20shipping.',
     waLabel: 'Chat Now'
   },
   {
     id: 'refunds',
     question: 'Cancellations, refunds and rescheduling',
     answer: 'Ticket cancellations made at least 24 hours prior to departure are eligible for a partial refund or can be rescheduled to any future date free of charge. Same-day rescheduling is subject to a 10% re-booking fee. Need to reschedule or cancel a booked seat?',
-    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20need%20to%20change%20the%20travel%20date%20or%20cancel%20my%20booking.',
+    waLink: 'https://wa.me/254135359244?text=Hi%20Coastbus!%20I%20need%20to%20change%20the%20travel%20date%20or%20cancel%20my%20booking.',
     waLabel: 'Chat Now'
   },
   {
     id: 'care',
     question: 'Connect with Live Customer Support',
-    answer: 'You can directly dial our 24/7 support hotline at +254 184 713 082, or tap below to launch an instant live chat with our customer support desk for immediate help with booking, seat selection, or status updates.',
-    waLink: 'https://wa.me/254184713082?text=Hi%20Coastbus%20Support!%20I%20need%20immediate%20assistance%20with%20my%20bus%20booking.',
+    answer: 'You can directly dial our 24/7 support hotline at +254 135 359 244, or tap below to launch an instant live chat with our customer support desk for immediate help with booking, seat selection, or status updates.',
+    waLink: 'https://wa.me/254135359244?text=Hi%20Coastbus%20Support!%20I%20need%20immediate%20assistance%20with%20my%20bus%20booking.',
     waLabel: 'Chat Now'
   }
 ];
@@ -175,7 +175,7 @@ export default function FloatingWhatsApp() {
       setIsTyping(false);
       
       const randomReqNum = `REQ-${Math.floor(1000 + Math.random() * 9000)}`;
-      const prefilledWaUrl = `https://wa.me/254184713082?text=${encodeURIComponent(`Hi Coastbus support! I need assistance with Request #${randomReqNum} regarding: ` + textToSend)}`;
+      const prefilledWaUrl = `https://wa.me/254135359244?text=${encodeURIComponent(`Hi Coastbus support! I need assistance with Request #${randomReqNum} regarding: ` + textToSend)}`;
       
       const botMsg: ChatMessage = {
         id: `bot-${Date.now()}`,

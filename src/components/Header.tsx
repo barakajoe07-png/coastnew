@@ -16,7 +16,7 @@ export default function Header() {
           <button className="hover:text-[#c41e1e] transition-colors">Bus Routes &amp; Fares</button>
           <button className="hover:text-[#c41e1e] transition-colors">Terms</button>
           <a
-            href="https://wa.me/254184713082"
+            href="https://wa.me/254135359244"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 bg-[#25d366] hover:bg-[#20bd5a] text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full transition-all shadow-sm"

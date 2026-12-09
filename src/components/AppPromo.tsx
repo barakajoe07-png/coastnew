@@ -12,7 +12,7 @@ export default function AppPromo() {
             Book your Coastbus journey on WhatsApp
           </h2>
           <a 
-            href="https://wa.me/254184713082?text=Hello%20Coastbus,%20I%20want%20to%20book%20a%20ticket"
+            href="https://wa.me/254135359244?text=Hello%20Coastbus,%20I%20want%20to%20book%20a%20ticket"
             target="_blank" 
             rel="noreferrer" 
             className="inline-flex rounded-full bg-amber-500 hover:bg-amber-400 px-4 py-2 text-sm font-black text-black shadow-lg transition-transform active:scale-95"

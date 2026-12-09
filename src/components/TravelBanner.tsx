@@ -44,7 +44,7 @@ export default function TravelBanner({ destination, image, variant }: TravelBann
             <h3 className="text-[16px] font-black uppercase leading-none tracking-tight">TRAVEL TO {destination}</h3>
           </div>
           <a
-            href={'https://wa.me/254184713082?text=Hello%20Coastbus,%20I%20want%20to%20book%20a%20ticket%20to%20' + encodeURIComponent(destination)}
+            href={'https://wa.me/254135359244?text=Hello%20Coastbus,%20I%20want%20to%20book%20a%20ticket%20to%20' + encodeURIComponent(destination)}
             target="_blank"
             rel="noreferrer"
             className={'shrink-0 rounded-full px-2.5 py-1 text-[6px] font-extrabold uppercase tracking-wide text-white shadow-sm transition-colors ' + palette.button}

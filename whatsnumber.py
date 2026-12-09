@@ -31,10 +31,10 @@ EXTENSIONS = {
 }
 
 # Kenyan mobile numbers:
-#   0184713082
-#   0184713082
-#   254184713082
-#   +254 184 713082
+#   0135359244
+#   0135359244
+#   254135359244
+#   +254 135 359244
 # Separators are allowed between digit groups.
 KENYAN_NUMBER = (
     r"(?:"
@@ -74,7 +74,7 @@ def get_new_number():
     """Ask for a replacement number and validate its length."""
     while True:
         entered = input(
-            "\nEnter the NEW phone number (e.g. +254184713082): "
+            "\nEnter the NEW phone number (e.g. +254135359244): "
         ).strip()
 
         cleaned = re.sub(r"[\s().-]", "", entered)
@@ -93,9 +93,9 @@ def adapt_number_to_existing_style(old_number, new_number):
     Keep the old reference's country/local style and punctuation.
 
     Examples:
-      +254 184 713082 -> +254 184 713082
-      254184713082    -> 254184713082
-      0184-713-082    -> 0184-713-082
+      +254 135 359244 -> +254 135 359244
+      254135359244    -> 254135359244
+      0135-359-244    -> 0135-359-244
     """
     old_digits = digits_only(old_number)
     new_digits = digits_only(new_number)

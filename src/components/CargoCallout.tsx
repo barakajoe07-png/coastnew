@@ -22,7 +22,7 @@ export default function CargoCallout() {
           </p>
 
           <a
-            href="https://wa.me/254184713082?text=Hi%20Coastbus!%20I%20would%20like%20to%20send%20a%20parcel%20or%20cargo."
+            href="https://wa.me/254135359244?text=Hi%20Coastbus!%20I%20would%20like%20to%20send%20a%20parcel%20or%20cargo."
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-slate-100 active:scale-95 text-[#1e293b] text-xs font-black uppercase tracking-wider shadow-md transition-all"

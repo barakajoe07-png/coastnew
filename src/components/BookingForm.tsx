@@ -778,7 +778,7 @@ export default function BookingForm() {
     text += `*━━━━━━━━━━━━━━━━━━━━━*\n`;
     text += `_Thank you for choosing Coastbus. This request has been pre-validated and formatted via the official online booking engine._`;
 
-    const whatsappUrl = `https://wa.me/254184713082?text=${encodeURIComponent(text)}`;
+    const whatsappUrl = `https://wa.me/254135359244?text=${encodeURIComponent(text)}`;
     window.open(whatsappUrl, '_blank');
   };
 

@@ -12,7 +12,7 @@
  */
 
 export const WHATSAPP_NUMBER: string =
-  (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '254184713082';
+  (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '254135359244';
 
 /** Convenience helper — returns a full wa.me URL with an optional pre-filled message */
 export const waLink = (message = ''): string =>

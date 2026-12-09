@@ -10,7 +10,7 @@ const FAQS: FAQItem[] = [
   {
     question: 'How do I book a ticket online?',
     answer:
-      'Select your origin, destination, and travel date in the search engine above. Choose your preferred departure, pick your seats on the interactive seat plan, and confirm your passenger details. You will instantly receive a pre-formatted reservation sent directly to WhatsApp (254184713082) where an agent verifies and completes your ticket booking.',
+      'Select your origin, destination, and travel date in the search engine above. Choose your preferred departure, pick your seats on the interactive seat plan, and confirm your passenger details. You will instantly receive a pre-formatted reservation sent directly to WhatsApp (254135359244) where an agent verifies and completes your ticket booking.',
   },
   {
     question: 'What is the cancellation or refund policy?',

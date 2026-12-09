@@ -17,7 +17,7 @@ export default function Help() {
           <div>
             <h3 className="font-bold text-gray-900">WhatsApp Live Desk</h3>
             <p className="text-sm text-gray-500 mb-2">Fastest way to reach our executive booking agents.</p>
-            <a href="https://wa.me/254184713082" target="_blank" rel="noreferrer" className="text-[#00a859] font-bold">254184713082</a>
+            <a href="https://wa.me/254135359244" target="_blank" rel="noreferrer" className="text-[#00a859] font-bold">254135359244</a>
           </div>
         </div>
 

@@ -160,7 +160,7 @@ export default function Footer() {
         <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-bold text-blue-50 mb-6 max-w-sm">
           <a href="/routes/" className="hover:text-red-400 transition-colors">About</a>
           <a href="/book-bus-ticket-online/" className="hover:text-red-400 transition-colors">Print Ticket</a>
-          <a href="https://wa.me/254184713082" target="_blank" rel="noreferrer" className="hover:text-red-400 transition-colors">Get In Touch</a>
+          <a href="https://wa.me/254135359244" target="_blank" rel="noreferrer" className="hover:text-red-400 transition-colors">Get In Touch</a>
           <a href="/faq/" className="hover:text-red-400 transition-colors">Terms</a>
           <a href="/faq/" className="hover:text-red-400 transition-colors">Privacy Policy</a>
         </nav>

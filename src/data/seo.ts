@@ -4,7 +4,7 @@ import { routesData, type RouteData } from './routes.ts';
 export const SITE_URL = 'https://coastbusbooking.co.ke';
 export const SITE_NAME = 'Coastbus Online Booking';
 export const BRAND = 'Coastbus';
-export const WHATSAPP_NUMBER = '254184713082';
+export const WHATSAPP_NUMBER = '254135359244';
 export const SUPPORT_EMAIL = 'info@tahmeedbooking.com';
 export const LOGO_URL = `${SITE_URL}/coastbus-logo.png`;
 export const OG_IMAGE_URL = `${SITE_URL}/coastbus-logo.png`;
